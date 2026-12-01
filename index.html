@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery · Comida, mandados y paquetería en San Pedro, Coahuila</title>
+  <meta name="description" content="Servicio de entregas en San Pedro de las Colonias, Coahuila y alrededores: comida, mandados y paquetería. Envíos desde $35. Pida por WhatsApp.">
+  <meta property="og:title" content="Delivery · San Pedro, Coahuila">
+  <meta property="og:description" content="Comida, mandados y paquetería a su puerta. Envíos desde $35.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deliverymex.com">
+  <meta property="og:image" content="https://deliverymex.com/logo.png">
+  <link rel="icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #ED302E;
+      --rojo-osc: #c9211f;
+      --oscuro: #0F172A;
+      --gris: #64748b;
+      --claro: #f8fafc;
+      --borde: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--oscuro); background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .contenedor { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== Encabezado ===== */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .marca img { width: 42px; height: 42px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-weight: 500; font-size: 15px; color: var(--gris); }
+    .nav-links a:hover { color: var(--oscuro); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border-radius: 14px; padding: 14px 24px; font-size: 16px; transition: transform .15s, box-shadow .15s, background .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-rojo { background: var(--rojo); color: #fff; box-shadow: 0 8px 20px rgba(237,48,46,.30); }
+    .btn-rojo:hover { background: var(--rojo-osc); }
+    .btn-blanco { background: #fff; color: var(--oscuro); border: 2px solid var(--borde); }
+    .btn-chico { padding: 10px 18px; font-size: 14px; border-radius: 12px; }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ===== Portada ===== */
+    .portada { background: radial-gradient(1200px 500px at 85% -10%, rgba(237,48,46,.12), transparent 60%), linear-gradient(180deg, #fff, var(--claro)); padding: 72px 0 80px; }
+    .portada-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .etiqueta { display: inline-block; background: rgba(237,48,46,.10); color: var(--rojo); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; letter-spacing: .3px; }
+    h1 { font-size: 52px; line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin-bottom: 18px; }
+    h1 span { color: var(--rojo); }
+    .portada p.sub { font-size: 19px; color: var(--gris); max-width: 520px; margin-bottom: 30px; }
+    .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+    .datos-rapidos { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+    .dato b { display: block; font-size: 24px; font-weight: 800; }
+    .dato small { color: var(--gris); font-size: 13px; }
+
+    .tarjeta-precio { background: var(--oscuro); color: #fff; border-radius: 28px; padding: 36px 32px; position: relative; overflow: hidden; box-shadow: 0 30px 60px rgba(15,23,42,.25); }
+    .tarjeta-precio::after { content: ''; position: absolute; right: -90px; bottom: -110px; width: 190px; height: 190px; border-radius: 50%; background: var(--rojo); opacity: .9; }
+    .tarjeta-precio .logo-grande { width: 92px; height: 92px; background: #fff; border-radius: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+    .tarjeta-precio .logo-grande img { width: 74px; height: 74px; object-fit: contain; }
+    .tarjeta-precio small { color: #94a3b8; font-size: 14px; }
+    .tarjeta-precio .precio { font-size: 64px; font-weight: 800; line-height: 1; margin: 6px 0 14px; position: relative; z-index: 1; }
+    .tarjeta-precio .precio sup { font-size: 26px; vertical-align: top; margin-right: 2px; }
+    .tarjeta-precio ul { list-style: none; position: relative; z-index: 1; }
+    .tarjeta-precio li { padding: 6px 0; font-size: 15px; color: #e2e8f0; display: flex; gap: 10px; }
+    .tarjeta-precio li::before { content: '\2713'; color: var(--rojo); font-weight: 800; }
+
+    /* ===== Secciones ===== */
+    section { padding: 84px 0; }
+    .titulo-seccion { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+    .titulo-seccion h2 { font-size: 36px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 10px; }
+    .titulo-seccion p { color: var(--gris); font-size: 17px; }
+
+    .servicios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .servicio { border: 1px solid var(--borde); border-radius: 22px; padding: 30px 26px; background: #fff; transition: box-shadow .2s, transform .2s; }
+    .servicio:hover { box-shadow: 0 18px 40px rgba(15,23,42,.08); transform: translateY(-4px); }
+    .servicio .icono { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 18px; background: rgba(237,48,46,.10); }
+    .servicio h3 { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+    .servicio p { color: var(--gris); font-size: 15px; }
+
+    .pasos-fondo { background: var(--claro); }
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: paso; }
+    .paso { text-align: center; padding: 10px 18px; }
+    .paso .num { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%; background: var(--rojo); color: #fff; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(237,48,46,.30); }
+    .paso h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .paso p { color: var(--gris); font-size: 15px; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .info { background: var(--oscuro); color: #fff; border-radius: 22px; padding: 28px 26px; }
+    .info .icono { font-size: 30px; margin-bottom: 12px; }
+    .info h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .info p { color: #cbd5e1; font-size: 15px; }
+
+    .negocios { background: linear-gradient(135deg, var(--rojo), #b91c1c); color: #fff; border-radius: 28px; padding: 48px 44px; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+    .negocios h2 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .negocios p { color: #fee2e2; font-size: 16px; max-width: 560px; }
+    .negocios .btn-blanco { border: none; }
+
+    /* ===== Pie ===== */
+    footer { background: var(--oscuro); color: #cbd5e1; padding: 56px 0 28px; margin-top: 84px; }
+    .pie-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; }
+    footer h4 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    footer p, footer li { font-size: 14px; line-height: 1.9; }
+    footer ul { list-style: none; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    .pie-marca { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 20px; margin-bottom: 12px; }
+    .pie-marca img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; }
+    .pie-final { border-top: 1px solid #1e293b; margin-top: 40px; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #94a3b8; }
+
+    /* Boton flotante de WhatsApp */
+    .flotante { position: fixed; right: 20px; bottom: 20px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(37,211,102,.45); z-index: 60; transition: transform .15s; }
+    .flotante:hover { transform: scale(1.08); }
+    .flotante svg { width: 32px; height: 32px; fill: #fff; }
+
+    @media (max-width: 860px) {
+      .nav-links a.solo-escritorio { display: none; }
+      .portada { padding: 44px 0 56px; }
+      .portada-grid { grid-template-columns: 1fr; gap: 36px; }
+      h1 { font-size: 38px; }
+      .portada p.sub { font-size: 17px; }
+      .servicios, .pasos, .info-grid { grid-template-columns: 1fr; }
+      .pie-grid { grid-template-columns: 1fr; gap: 26px; }
+      section { padding: 60px 0; }
+      .titulo-seccion h2 { font-size: 28px; }
+      .negocios { padding: 34px 26px; }
+      .negocios h2 { font-size: 25px; }
+      .acciones .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor nav">
+      <a href="#" class="marca"><img src="/logo.png" alt="Delivery" onerror="this.style.display='none'">Delivery</a>
+      <nav class="nav-links">
+        <a href="#servicios" class="solo-escritorio">Servicios</a>
+        <a href="#como-funciona" class="solo-escritorio">Cómo funciona</a>
+        <a href="#contacto" class="solo-escritorio">Contacto</a>
+        <a href="https://wa.me/message/W3U2OBBBHRWYO1" target="_blank" rel="noopener" class="btn btn-rojo btn-chico">Pedir ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Portada ===== -->
+  <div class="portada">
+    <div class="contenedor portada-grid">
+      <div>
+        <span class="etiqueta">San Pedro, Coahuila y alrededores</span>
+        <h1>Lo que necesite, <span>se lo llevamos.</span></h1>
+        <p class="sub">Comida, mandados y paquetería directo a su puerta. Escríbanos por WhatsApp y un repartidor sale por su pedido.</p>
+        <div class="acciones">
+          <a href="https://wa.me/message/W3U2OBBBHRWYO1" target="_blank" rel="noopener" class="btn btn-rojo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.45 9.42zm8.03-17.45A11.32 11.32 0 0 0 12.05.72C5.8.72.71 5.8.71 12.06c0 2 .52 3.95 1.52 5.67L.62 23.6l6.02-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg>
+            Pedir por WhatsApp
+          </a>
+          <a href="tel:+528721245717" class="btn btn-blanco">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Llamar
+          </a>
+        </div>
+        <div class="datos-rapidos">
+          <div class="dato"><b>$35</b><small>Envíos desde</small></div>
+          <div class="dato"><b>8:30 a 12</b><small>Horario de servicio</small></div>
+          <div class="dato"><b>3 en 1</b><small>Comida · Mandados · Paquetes</small></div>
+        </div>
+      </div>
+
+      <div class="tarjeta-precio">
+        <div class="logo-grande"><img src="/logo.png" alt="Delivery" onerror="this.parentNode.style.display='none'"></div>
+        <small>Envíos desde</small>
+        <div class="precio"><sup>$</sup>35</div>
+        <ul>
+          <li>Comida de cualquier restaurante</li>
+          <li>Súper, farmacia y pagos</li>
+          <li>Paquetes y documentos</li>
+          <li>Pago en efectivo o transferencia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Servicios ===== -->
+  <section id="servicios">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>¿Qué le llevamos?</h2>
+        <p>Un solo servicio para todo lo que necesite mover en la ciudad.</p>
+      </div>
+      <div class="servicios">
+        <div class="servicio">
+          <div class="icono">&#x1F354;</div>
+          <h3>Comida</h3>
+          <p>Le traemos su comida del restaurante que usted elija, caliente y a tiempo.</p>
+        </div>
+        <div class="servicio">
+          <div class="icono">&#x1F6D2;</div>
+          <h3>Mandados</h3>
+          <p>Súper, farmacia, pago de servicios o lo que necesite. Usted nos dice qué y nosotros vamos.</p>
+        </div>
+        <div class="servicio">
+          <div class="icono">&#x1F4E6;</div>
+          <h3>Paquetería</h3>
+          <p>Enviamos paquetes, documentos y encargos que quepan en la mochila del repartidor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Como funciona ===== -->
+  <section id="como-funciona" class="pasos-fondo">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Así de fácil</h2>
+        <p>Sin aplicaciones ni registros. Solo un mensaje.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Escríbanos</h3>
+          <p>Mándenos un WhatsApp con lo que necesita y la dirección de entrega.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Vamos por ello</h3>
+          <p>Asignamos un repartidor que recoge su pedido y le avisamos cuando va en camino.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Lo recibe en su puerta</h3>
+          <p>Paga al recibir, en efectivo o por transferencia. Así de sencillo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Horario, zona, pagos ===== -->
+  <section>
+    <div class="contenedor">
+      <div class="info-grid">
+        <div class="info">
+          <div class="icono">&#x23F0;</div>
+          <h3>Horario</h3>
+          <p>De 8:30 a.m. a 12:00 a.m.</p>
+        </div>
+        <div class="info">
+          <div class="icono">&#x1F4CD;</div>
+          <h3>Zona de servicio</h3>
+          <p>San Pedro de las Colonias, Coahuila y alrededores.</p>
+        </div>
+        <div class="info">
+          <div class="icono">&#x1F4B5;</div>
+          <h3>Formas de pago</h3>
+          <p>Efectivo o transferencia. Envíos desde $35 según la distancia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Negocios ===== -->
+  <div class="contenedor">
+    <div class="negocios">
+      <div>
+        <h2>¿Tiene un restaurante o negocio?</h2>
+        <p>Nos encargamos de las entregas de sus clientes para que usted se enfoque en vender. Escríbanos y le damos los detalles.</p>
+      </div>
+      <a href="https://wa.me/message/W3U2OBBBHRWYO1" target="_blank" rel="noopener" class="btn btn-blanco">Quiero ser aliado</a>
+    </div>
+  </div>
+
+  <!-- ===== Pie ===== -->
+  <footer id="contacto">
+    <div class="contenedor">
+      <div class="pie-grid">
+        <div>
+          <div class="pie-marca"><img src="/logo.png" alt="Delivery" onerror="this.style.display='none'">Delivery</div>
+          <p>Servicio de entregas de comida, mandados y paquetería en San Pedro de las Colonias, Coahuila.</p>
+          <p style="margin-top:10px">Responsable: Rembrandt Kareem Rivera Tovar</p>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="https://wa.me/message/W3U2OBBBHRWYO1" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="tel:+528721245717">+52 872 124 5717</a></li>
+            <li><a href="mailto:deliveryspcoah@gmail.com">deliveryspcoah@gmail.com</a></li>
+            <li><a href="https://www.facebook.com/DeliveryLagunaCoah" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Dirección</h4>
+          <p>Chihuahua 137, Barrio San Luis<br>San Pedro de las Colonias, Coahuila<br>C.P. 27804, México</p>
+        </div>
+      </div>
+      <div class="pie-final">
+        <span>&copy; 2026 Delivery. Todos los derechos reservados.</span>
+        <a href="/privacidad">Aviso de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="flotante" href="https://wa.me/message/W3U2OBBBHRWYO1" target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.45 9.42zm8.03-17.45A11.32 11.32 0 0 0 12.05.72C5.8.72.71 5.8.71 12.06c0 2 .52 3.95 1.52 5.67L.62 23.6l6.02-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg>
+  </a>
+
+</body>
+</html>
